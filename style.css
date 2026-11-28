@@ -13,9 +13,9 @@ body {
 }
 
 header {
-    position: sticky;                                       /* 设置定位为粘性定位 */
+    position: fixed;                                  /* 设置定位为固定定位 */
+    width: 100%;                                                /* 设置宽度为100% */
     z-index: 999;                                                /* 设置元素的层级 */
-    top: 0                                            
 }
 /* ======设置导航栏的样式====== */
 nav {
@@ -23,7 +23,7 @@ nav {
     justify-content: center;                                    /* 设置主轴对齐方式为居中 */
     gap: 2rem;                                                  /* 设置子元素之间的间距为2rem */    /*rem是相对于根元素字体大小的单位，1rem通常等于16px */
     padding: 1rem;
-    background: rgba(255, 255, 255, 0.4);                     /* 设置背景颜色为半透明白色 */
+    background: rgba(255, 255, 255, 0.5);                     /* 设置背景颜色为半透明白色 */
 }
 
 /* ======设置导航栏a标签的样式====== */
@@ -38,21 +38,14 @@ nav a:hover {
 }
 
 .banner {
-    background-image: url('images/83708125_p0.jpg'); 
-    width: 100%;
-    aspect-ratio: 16 / 9;  /* 核心魔法：强制宽高比 */
-    overflow: hidden;
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  object-position: center 30%;
 }
 
-.banner img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;     /* 让图片铺满，配合宽高比完美裁切 */
-}
-
-main {
-    background-image: url('images/201039qQjl7.jpg'); 
+.background-image {
     background-size: cover; 
-    position: relative;                                               /* 设置定位为相对定位 */
-    z-index:-99;                                                 /* 设置元素的层级 */
+    position: fixed; 
+    z-index:-99;
 }
