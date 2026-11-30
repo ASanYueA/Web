@@ -13,9 +13,9 @@ body {
 }
 
 header {
-    position: fixed;                                  /* 设置定位为固定定位 */
+    position: fixed;                                            /* 设置定位为固定定位 */
     width: 100%;                                                /* 设置宽度为100% */
-    z-index: 999;                                                /* 设置元素的层级 */
+    z-index: 999;                                               /* 设置元素的层级 */
 }
 /* ======设置导航栏的样式====== */
 nav {
@@ -23,24 +23,24 @@ nav {
     justify-content: center;                                    /* 设置主轴对齐方式为居中 */
     gap: 2rem;                                                  /* 设置子元素之间的间距为2rem */    /*rem是相对于根元素字体大小的单位，1rem通常等于16px */
     padding: 1rem;
-    background-color: rgba(255, 255, 255, 0.5);                     /* 设置背景颜色为半透明白色 */
+    background-color: rgba(255, 255, 255, 0.5);               /* 设置背景颜色为半透明白色 */
 }
 
 /* ======设置导航栏a标签的样式====== */
 nav a {
-    text-decoration: none;                                      /* 去掉文字装饰线（下划线） */
-    color: #66ccff;                                           /* 设置文字颜色 */
+    text-decoration: none;                                      /* 去掉文字装饰线（下划线） */   
+    color: #ffc0cb;                                           /* 设置文字颜色 */
 }
 
 /* ======设置导航栏a标签鼠标悬停时的样式====== */
 nav a:hover {
-    color: #ffc0cb;                                        /* 设置鼠标悬停时的文字颜色 */
+    color: #66ccff;                                           /* 设置鼠标悬停时的文字颜色 */
 }
 
-.banner {
-    width: 100%;          /* 撑满屏幕宽 */
-    height: 30vh;         /* 屏幕高的 30% */
-    overflow: hidden;     /* 窗口裁切（取块用） */
+/* .banner {
+    width: 100%;
+    height: 30vh;
+    overflow: hidden;
     position: relative;
 }
 
@@ -49,7 +49,7 @@ nav a:hover {
     width: 100%;
     height: auto;
     top: -100px;
-}
+} */
 
 .background-image {
     background-size: cover; 
