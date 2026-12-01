@@ -1,7 +1,7 @@
 /* ======定义自定义字体====== */
 @font-face {
     font-family: "MyFont";                                      /* 你给字体起的名字 */
-    src: url("fonts/潇湘行书超大字库.ttf") format("truetype");	 /* 字体文件的路径和格式 */
+    src: url("assets/fonts/潇湘行书超大字库.ttf") format("truetype");	 /* 字体文件的路径和格式 */
 }
 
 /* ======设置全局样式====== */
@@ -55,6 +55,24 @@ nav a:hover {
     background-size: cover; 
     position: fixed; 
     z-index:-99;
+}
+
+#page-container {
+    text-align: center;
+    align-items: center;
+    position: relative;
+    margin: 0 auto;
+    top: 10vh; 
+    width: 80%;
+    display: flex;
+    /* justify-content: center; */
+    flex-direction: column;
+    gap: 1rem;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+#page-container p {
+    font-size: 1.2rem; 
 }
 
 .beian {
