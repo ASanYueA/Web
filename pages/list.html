@@ -1,107 +1,111 @@
-<div id="list">
+<div class="content-page" id="list">
 	<h1>前端三件套</h1>
 
-	<h2>HTML：结构</h2>
-	<ul>
-		<li>文档骨架
+	<div class="cards">
+		<section class="card">
+			<h2>HTML <span>结构</span></h2>
+
+			<h3>文档骨架</h3>
 			<ul>
-				<li>DOCTYPE、html、head、body 的作用</li>
-				<li>meta 设置字符集与视口</li>
+				<li>DOCTYPE、html、head、body</li>
+				<li>meta 字符集与视口</li>
 				<li>title 与网页图标</li>
 			</ul>
-		</li>
-		<li>常用语义化标签
+
+			<h3>语义化标签</h3>
 			<ul>
-				<li>header、nav、main、footer 划分页面区域</li>
+				<li>header、nav、main、footer</li>
 				<li>h1 ~ h6 标题层级</li>
-				<li>p、br、hr 段落与分隔</li>
-				<li>a 超链接与 target 属性</li>
-				<li>img 图片与 alt 替代文字</li>
+				<li>p、br、hr</li>
+				<li>a 超链接与 target</li>
+				<li>img 与 alt 替代文字</li>
 			</ul>
-		</li>
-		<li>列表与表格
+
+			<h3>列表与表格</h3>
 			<ul>
-				<li>ul 无序列表、ol 有序列表、li 列表项</li>
-				<li>dl、dt、dd 描述列表</li>
-				<li>table、tr、th、td 与合并单元格</li>
+				<li>ul、ol、li</li>
+				<li>dl、dt、dd</li>
+				<li>table、tr、th、td</li>
+				<li>合并单元格</li>
 			</ul>
-		</li>
-		<li>表单与多媒体
+
+			<h3>表单与多媒体</h3>
 			<ul>
 				<li>form 的 action 与 method</li>
-				<li>input 的常用 type：text、password、email、date、file</li>
-				<li>select、textarea、label 与 for</li>
-				<li>audio、video、source 标签</li>
+				<li>input 常用 type</li>
+				<li>select、textarea、label</li>
+				<li>audio、video、source</li>
 			</ul>
-		</li>
-	</ul>
+		</section>
 
-	<h2>CSS：样式</h2>
-	<ul>
-		<li>选择器
+		<section class="card">
+			<h2>CSS <span>样式</span></h2>
+
+			<h3>选择器</h3>
 			<ul>
 				<li>标签、类、id 选择器</li>
 				<li>后代、子代、兄弟选择器</li>
-				<li>伪类 :hover、:focus 与伪元素 ::before、::after</li>
+				<li>:hover、:focus 伪类</li>
+				<li>::before、::after 伪元素</li>
 			</ul>
-		</li>
-		<li>盒模型
-			<ul>
-				<li>content、padding、border、margin 四层结构</li>
-				<li>box-sizing: border-box 的意义</li>
-				<li>margin 合并与溢出处理</li>
-			</ul>
-		</li>
-		<li>布局
-			<ul>
-				<li>display：block、inline、inline-block、none</li>
-				<li>Flex 的主轴、交叉轴与 justify-content、align-items</li>
-				<li>Grid 的行列划分与 gap</li>
-				<li>position：relative、absolute、fixed、sticky</li>
-			</ul>
-		</li>
-		<li>其它常用属性
-			<ul>
-				<li>字体、字号、行高与文本对齐</li>
-				<li>颜色、背景与渐变</li>
-				<li>过渡 transition 与动画 animation</li>
-				<li>媒体查询 @media 做响应式</li>
-			</ul>
-		</li>
-	</ul>
 
-	<h2>JavaScript：行为</h2>
-	<ul>
-		<li>基础语法
+			<h3>盒模型</h3>
 			<ul>
-				<li>变量 let、const 与作用域</li>
-				<li>数据类型、运算符与模板字符串</li>
-				<li>条件判断、循环与函数</li>
-				<li>数组与对象常用方法</li>
+				<li>content、padding、border、margin</li>
+				<li>box-sizing: border-box</li>
+				<li>margin 合并</li>
 			</ul>
-		</li>
-		<li>DOM 操作
+
+			<h3>布局</h3>
 			<ul>
-				<li>getElementById、querySelector、querySelectorAll 选中元素</li>
-				<li>innerHTML、textContent 读写内容</li>
+				<li>block、inline、inline-block</li>
+				<li>Flex 主轴与交叉轴</li>
+				<li>Grid 行列与 gap</li>
+				<li>relative、absolute、fixed、sticky</li>
+			</ul>
+
+			<h3>其它属性</h3>
+			<ul>
+				<li>字体、字号、行高</li>
+				<li>颜色、背景、渐变</li>
+				<li>transition 与 animation</li>
+				<li>@media 响应式</li>
+			</ul>
+		</section>
+
+		<section class="card">
+			<h2>JavaScript <span>行为</span></h2>
+
+			<h3>基础语法</h3>
+			<ul>
+				<li>let、const 与作用域</li>
+				<li>数据类型与模板字符串</li>
+				<li>判断、循环、函数</li>
+				<li>数组与对象方法</li>
+			</ul>
+
+			<h3>DOM 操作</h3>
+			<ul>
+				<li>getElementById、querySelector</li>
+				<li>innerHTML、textContent</li>
 				<li>classList 增删样式类</li>
-				<li>createElement、appendChild 动态创建元素</li>
+				<li>createElement、appendChild</li>
 			</ul>
-		</li>
-		<li>事件
+
+			<h3>事件</h3>
 			<ul>
-				<li>addEventListener 绑定事件</li>
-				<li>事件对象与 preventDefault 阻止默认行为</li>
+				<li>addEventListener</li>
+				<li>preventDefault 阻止默认行为</li>
 				<li>事件冒泡与委托</li>
 			</ul>
-		</li>
-		<li>数据请求与异步
+
+			<h3>异步请求</h3>
 			<ul>
-				<li>fetch 发送请求与 res.ok、res.text</li>
+				<li>fetch 与 res.ok、res.text</li>
 				<li>Promise 与 async / await</li>
-				<li>try / catch 处理异常</li>
-				<li>JSON.parse 与 JSON.stringify</li>
+				<li>try / catch 异常处理</li>
+				<li>JSON.parse 与 stringify</li>
 			</ul>
-		</li>
-	</ul>
+		</section>
+	</div>
 </div>

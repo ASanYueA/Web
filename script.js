@@ -8,6 +8,7 @@ async function loadPage(url) {
     const res = await fetch(url);
     if (!res.ok) throw new Error('文件不存在：' + url);
     container.innerHTML = await res.text();
+    container.scrollTop = 0;
   } catch (err) {
     container.innerHTML = `<p style="color:red;">加载失败：${err.message}</p>`;
   }
@@ -19,6 +20,7 @@ navLinks.forEach(link => {
     const url = link.getAttribute('href');
     if (url === 'index.html') {
       container.innerHTML = homeContent;
+      container.scrollTop = 0;
     } else {
       loadPage(url);
     }
