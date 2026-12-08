@@ -26,3 +26,13 @@ navLinks.forEach(link => {
     }
   });
 });
+
+container.addEventListener('click', e => {
+  const link = e.target.closest('a');
+  if (!link) return;
+  const url = link.getAttribute('href');
+  if (url && url.startsWith('pages/')) {
+    e.preventDefault();
+    loadPage(url);
+  }
+});

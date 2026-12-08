@@ -24,6 +24,15 @@ nav {
     gap: 2rem;                                                  /* 设置子元素之间的间距为2rem */    /*rem是相对于根元素字体大小的单位，1rem通常等于16px */
     padding: 1rem;
     background-color: rgba(255, 255, 255, 0.5);               /* 设置背景颜色为半透明白色 */
+    position: relative;                                         /* 作为右侧"登录/注册"绝对定位的参照 */
+}
+
+/* ======右侧的登录/注册链接====== */
+nav .nav-auth {
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 /* ======设置导航栏a标签的样式====== */
@@ -212,7 +221,7 @@ main {
 #home .subtitle {
     margin-bottom: 1.8rem;
     font-size: 1rem;
-    color: #999;
+    color: #ffcafb;
     letter-spacing: 0.15em;
 }
 
@@ -220,10 +229,187 @@ main {
     text-align: center;
 }
 
-.content-page .card.media audio,
 .content-page .card.media video {
     width: 100%;
     max-width: 520px;
     margin-top: 0.6rem;
     border-radius: 8px;
+}
+
+/* ======音频播放器外壳（保留原生控件）====== */
+.audio-box {
+    width: 100%;
+    max-width: 460px;
+    margin: 1rem auto 0;
+    padding: 0.45rem 0.6rem;
+    background: linear-gradient(135deg, #ffffff, #ffe9f0);
+    border: 1px solid rgba(244, 143, 177, 0.4);
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.audio-box audio {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 999px;
+}
+
+.audio-box audio::-webkit-media-controls-panel {
+    background-image: linear-gradient(135deg, #ffffff, #ffe9f0);
+}
+
+.form-switch {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #999;
+}
+
+.form-switch a {
+    color: #f48fb1;
+    text-decoration: none;
+}
+
+.form-switch a:hover {
+    color: #66ccff;
+}
+
+/* ======登录 / 注册卡片====== */
+.auth {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    padding: 1.6rem 1.8rem;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    border-top: 4px solid #f48fb1;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+.auth-wide {
+    max-width: 640px;
+}
+
+.auth .field {
+    margin-bottom: 1rem;
+}
+
+.auth .field > label,
+.auth .field-title {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.auth input[type="text"],
+.auth input[type="password"],
+.auth input[type="email"],
+.auth input[type="date"],
+.auth input[type="search"],
+.auth select,
+.auth textarea {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    background-color: #fff;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #555;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth input:focus,
+.auth select:focus,
+.auth textarea:focus {
+    border-color: #f48fb1;
+    box-shadow: 0 0 0 3px rgba(244, 143, 177, 0.15);
+}
+
+.auth input[type="file"],
+.auth input[type="range"] {
+    width: 100%;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.auth input[type="color"] {
+    width: 3rem;
+    height: 2.2rem;
+    padding: 0.15rem;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.auth textarea {
+    resize: vertical;
+}
+
+.auth label.inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0 1.2rem 0 0;
+    font-size: 0.95rem;
+    color: #555;
+    cursor: pointer;
+}
+
+.auth .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0 1rem;
+}
+
+.auth input[type="submit"],
+.auth input[type="reset"] {
+    padding: 0.65rem 1.2rem;
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.auth input[type="submit"] {
+    width: 100%;
+    margin-top: 0.2rem;
+    background: linear-gradient(135deg, #ffc0cb, #f48fb1);
+    color: #fff;
+}
+
+.auth input[type="submit"]:hover {
+    filter: brightness(1.06);
+}
+
+.auth input[type="reset"] {
+    background-color: #f2f2f2;
+    color: #888;
+}
+
+.auth .actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.4rem;
+}
+
+.auth .actions input[type="submit"] {
+    flex: 2;
+    width: auto;
+    margin: 0;
+}
+
+.auth .actions input[type="reset"] {
+    flex: 1;
+}
+
+.auth .form-switch {
+    margin-top: 1.2rem;
+    text-align: center;
 }
