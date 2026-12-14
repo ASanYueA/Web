@@ -1,33 +1,34 @@
-/* ======定义自定义字体====== */
+/* ======自定义字体====== */
 @font-face {
-    font-family: "MyFont";                                      /* 你给字体起的名字 */
-    src: url("assets/fonts/潇湘行书超大字库.ttf") format("truetype");	 /* 字体文件的路径和格式 */
+    font-family: "MyFont";
+    src: url("assets/fonts/潇湘行书超大字库.ttf") format("truetype");
 }
 
-/* ======设置全局样式====== */
-* { margin: 0; padding: 0; box-sizing: border-box; }            /* 设置所有元素的外边距和内边距为0，并将盒模型设置为border-box */
+/* ======全局样式====== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* ======设置body的样式====== */
-body { 
-    font-family: "MyFont", system-ui, sans-serif;               /* 设置字体 */
+body {
+    font-family: "MyFont", system-ui, sans-serif;
 }
 
+/* ======顶栏====== */
 header {
-    position: fixed;                                            /* 设置定位为固定定位 */
-    width: 100%;                                                /* 设置宽度为100% */
-    z-index: 999;                                               /* 设置元素的层级 */
-}
-/* ======设置导航栏的样式====== */
-nav {
-    display: flex; 
-    justify-content: center;                                    /* 设置主轴对齐方式为居中 */
-    gap: 2rem;                                                  /* 设置子元素之间的间距为2rem */    /*rem是相对于根元素字体大小的单位，1rem通常等于16px */
-    padding: 1rem;
-    background-color: rgba(255, 255, 255, 0.5);               /* 设置背景颜色为半透明白色 */
-    position: relative;                                         /* 作为右侧"登录/注册"绝对定位的参照 */
+    position: fixed;
+    width: 100%;
+    z-index: 999;
 }
 
-/* ======右侧的登录/注册链接====== */
+/* ======导航栏====== */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem;
+    background-color: rgba(255, 255, 255, 0.5);
+    position: relative; /* 作为右侧链接的定位参照 */
+}
+
+/* 右侧的登录/注册 */
 nav .nav-auth {
     position: absolute;
     right: 1.5rem;
@@ -35,30 +36,31 @@ nav .nav-auth {
     transform: translateY(-50%);
 }
 
-/* ======设置导航栏a标签的样式====== */
 nav a {
-    text-decoration: none;                                      /* 去掉文字装饰线（下划线） */   
-    color: #ffc0cb;                                           /* 设置文字颜色 */
+    text-decoration: none;
+    color: #ffc0cb;
 }
 
-/* ======设置导航栏a标签鼠标悬停时的样式====== */
 nav a:hover {
-    color: #66ccff;                                           /* 设置鼠标悬停时的文字颜色 */
+    color: #66ccff;
 }
 
+/* ======背景图====== */
 .background-image {
-    background-size: cover; 
-    position: fixed; 
+    background-size: cover;
+    position: fixed;
     top: 0;
     left: 0;
-    z-index:-99;
+    z-index: -99;
 }
 
+/* ======页面主体====== */
 main {
     padding-top: 10vh;
     padding-bottom: 10vh;
 }
 
+/* ======主容器：内部滚动，不穿过导航栏和备案号====== */
 #page-container {
     text-align: center;
     align-items: center;
@@ -67,32 +69,32 @@ main {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    /* background-color: rgba(255, 255, 255, 0.5); */
-    height: calc(100vh - 20vh);
-    overflow-y: auto;
-    scrollbar-width: none; /* Firefox 隐藏滚动条 */
+    height: calc(100vh - 20vh); /* 减去上下留白 */
+    overflow-y: auto; /* 容器内滚动 */
+    scrollbar-width: none;
 }
 
 #page-container::-webkit-scrollbar {
-    display: none; /* Chrome / Edge / Safari 隐藏滚动条 */
+    display: none;
 }
 
 #page-container p {
-    font-size: 1.2rem; 
+    font-size: 1.2rem;
 }
 
+/* ======底部备案号====== */
 .beian {
     padding: 1rem;
     bottom: 0;
     width: 100%;
-    display: flex; 
+    display: flex;
     position: fixed;
     justify-content: center;
     z-index: 0;
-    background-color: rgba(255,255,255,0.5);
+    background-color: rgba(255, 255, 255, 0.5);
 }
 
-/* ======内容页（列表 / 表格）====== */
+/* ======内容页通用卡片====== */
 .content-page {
     width: 100%;
     max-width: 1000px;
@@ -108,7 +110,7 @@ main {
 
 .content-page .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* 自适应列数 */
     gap: 1.2rem;
     text-align: left;
 }
@@ -176,9 +178,10 @@ main {
 }
 
 .content-page .card.wide {
-    grid-column: 1 / -1;
+    grid-column: 1 / -1; /* 横跨整行 */
 }
 
+/* 表格 */
 .content-page .card table {
     width: 100%;
     border-collapse: collapse;
@@ -200,9 +203,10 @@ main {
 }
 
 .content-page .card tbody tr:nth-child(even) {
-    background-color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.6); /* 斑马纹 */
 }
 
+/* 古诗 */
 .content-page .card.poem {
     text-align: center;
 }
@@ -214,6 +218,7 @@ main {
     color: #555;
 }
 
+/* 首页 */
 #home h1 {
     margin-bottom: 0.4rem;
 }
@@ -236,7 +241,7 @@ main {
     border-radius: 8px;
 }
 
-/* ======音频播放器外壳（保留原生控件）====== */
+/* ======音频外壳（保留原生控件）====== */
 .audio-box {
     width: 100%;
     max-width: 460px;
@@ -260,6 +265,7 @@ main {
     background-image: linear-gradient(135deg, #ffffff, #ffe9f0);
 }
 
+/* ======表单底部切换链接====== */
 .form-switch {
     margin-top: 1rem;
     font-size: 0.9rem;
@@ -363,7 +369,7 @@ main {
 
 .auth .grid-2 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* 两列排布 */
     gap: 0 1rem;
 }
 
