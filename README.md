@@ -6,11 +6,11 @@
 
 ## 功能
 
-- 导航切换：在「首页 / 诗词 / 列表 / 表格 / 登录·注册」之间切换，不整页刷新
+- 导航切换：在「首页 / 列表 / 表格 / AI聊天 / 登录·注册」之间切换，不整页刷新
 - 主容器滚动：内容在容器上下边缘被裁剪，不穿过固定的导航栏和底部备案号，滚动条隐藏
 - 统一排版：内容页共用 `.content-page` + `.cards` + `.card` 三组类
 - 音频播放：保留原生 `<audio>` 控件，外层加一层容器控制外观
-- 诗词页：三首古诗，每首一张卡片，标题旁标注作者
+- AI 聊天页：用 `fetch` 调用 OpenAI 接口，流式输出、连续对话、清空记录
 - 列表页：HTML / CSS / JavaScript 三张卡片
 - 表格页：九九乘法表
 - 登录 / 注册页：两张表单页，互相提供跳转链接
@@ -23,9 +23,9 @@ Web/
 ├─ style.css             全部样式（全局、导航、容器、卡片、表单、播放器）
 ├─ script.js             局部加载逻辑（导航点击、容器内链接委托）
 ├─ pages/                子页面片段（无 html/head/body 外壳）
-│  ├─ poetry.html        诗词
 │  ├─ list.html          前端三件套知识清单
 │  ├─ table.html         九九乘法表
+│  ├─ chat.html          AI 聊天
 │  ├─ login.html         登录表单
 │  └─ register.html      注册表单
 ├─ assets/
@@ -58,9 +58,9 @@ npx serve .
 | 页面 | 文件 | 内容 |
 | --- | --- | --- |
 | 首页 | `index.html` 内联 | 欢迎语、音频播放器、视频播放器 |
-| 诗词 | `pages/poetry.html` | 《春晓》《咏鹅》《静夜思》 |
 | 列表 | `pages/list.html` | 前端三件套知识点清单 |
 | 表格 | `pages/table.html` | 九九乘法表 |
+| AI聊天 | `pages/chat.html` | 调用 OpenAI 接口的对话界面 |
 | 登录/注册 | `pages/login.html`、`pages/register.html` | 表单练习，两页互相跳转 |
 
 ## 实现要点
@@ -84,6 +84,28 @@ npx serve .
 - 子页面使用 `.content-page` + `.cards` + `.card`，卡片按 `auto-fit` + `minmax` 自动排列
 - `.card.wide` 让卡片横跨整行，用于放表格
 - 页面片段只写容器里的内容，不写 `<!DOCTYPE>`、`html`、`head`、`body`、`meta`，并保证标签成对闭合
+
+### AI 聊天
+
+`pages/chat.html` 只提供界面，逻辑写在 `script.js` 的 `initChat()` 里，因为 `innerHTML` 注入的 `<script>` 不会执行。
+
+配置集中在 `script.js` 的 AI 聊天区块开头：
+
+```js
+const API_KEY_ENCODED = '...';                                  // 编码后的 Key
+const API_URL = 'https://api.deepseek.com/chat/completions';    // 接口地址
+const MODEL = 'deepseek-chat';                                  // 模型名
+```
+
+1. Key 不写明文，先用 `encodeKey('sk-xxx')` 转成乱码串再填到 `API_KEY_ENCODED`；页面加载时由 `decodeKey` 还原
+2. 解码结果为空时，发送消息只提示「请先在 script.js 里填写 API_KEY」
+3. 发送消息会向 `API_URL` 发 POST 请求，`Authorization` 头带 Key；Key 里若有中文或全角符号会先被拦下并提示
+4. 请求体里 `stream: true` 开启流式；响应用 `res.body.getReader()` 逐块读取，按 `data:` 前缀解析出增量文本，追加到气泡里，形成打字机效果
+5. 请求体里的 `messages` 带上历史记录，模型才有上下文
+
+换 Key 的步骤：浏览器控制台运行 `encodeKey('新的Key')`，把输出替换掉 `API_KEY_ENCODED` 的值。
+
+这种编码只是让 Key 不以明文出现在文件里，属于混淆，**不是真正的加密**——打开开发者工具照样能还原。仅限本地练习使用，不要部署到公网；正式项目应由后端转发请求。
 
 ## 注意事项
 
